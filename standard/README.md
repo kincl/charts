@@ -6,8 +6,9 @@ plain Kubernetes and OpenShift.
 
 Values are plain YAML. Common things have short forms (`env`, `files`, `persistence`,
 `healthCheck`); everything else passes through as raw Kubernetes fields (`extraEnv`,
-`extraVolumes`, `securityContext`, ...). It is deliberately one workload: no sidecars,
-init containers, StatefulSets or CronJobs.
+`extraVolumes`, `securityContext`, ...). It is deliberately one workload: one Deployment, no
+init containers, StatefulSets or CronJobs. Sidecars that must share the pod (e.g. a VPN client)
+go in `extraContainers` as raw containers.
 
 ## Example
 
@@ -67,7 +68,7 @@ Value | Description
 `openshift.scc` | Bind this SCC to the service account (`anyuid`, `nonroot-v2`, `privileged`, ...)
 `serviceAccount.*` | Create or name the service account
 `replicas`, `strategy` | Default `1`, `Recreate` (so a ReadWriteOnce volume is released first)
-`podAnnotations`, `podLabels`, `podSecurityContext`, `securityContext`, `resources`, `extraVolumes`, `extraVolumeMounts`, `nodeSelector`, `tolerations`, `affinity` | Raw passthrough
+`podAnnotations`, `podLabels`, `podSecurityContext`, `securityContext`, `resources`, `extraVolumes`, `extraVolumeMounts`, `extraContainers`, `nodeSelector`, `tolerations`, `affinity` | Raw passthrough
 
 ## Notes
 

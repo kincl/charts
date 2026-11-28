@@ -2,4 +2,4 @@ apiVersion: v2
 name: standard
 description: One container as a Deployment and Service, with optional config files, storage and an Ingress, HTTPRoute or Route
 type: application
-version: 0.1.0
+version: 0.2.0

@@ -98,6 +98,10 @@ resources: {}
 extraVolumes: []
 extraVolumeMounts: []
 
+# Raw containers added to the pod after the main one (sidecars), e.g. a VPN client sharing the
+# pod's network. They can mount any pod volume by name: files, pvc-<name>, or an extraVolume.
+extraContainers: []
+
 nodeSelector: {}
 tolerations: []
 affinity: {}
