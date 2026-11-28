@@ -41,11 +41,22 @@ jobs:
       - name: Create Helm Chart Package Directory
         run: mkdir -p .gh-pages/charts
 
+      # Every deploy replaces the whole Pages site, so every version ever released is packaged
+      # again from git history (the last commit carrying each Chart.yaml version), not only the
+      # current one; otherwise publishing a new version 404s the old ones still pinned by users.
       - name: Package Helm Charts
         run: |
           for chart in simple standard skupper-hub-bridge; do
             helm package $chart -d .gh-pages/charts
+            for c in $(git log --format=%H -- $chart/Chart.yaml); do
+              v=$(git show $c:$chart/Chart.yaml | awk '/^version:/ {print $2; exit}')
+              [ -n "$v" ] && [ ! -f .gh-pages/charts/$chart-$v.tgz ] || continue
+              d=$(mktemp -d)
+              git archive $c $chart | tar -x -C $d
+              helm package $d/$chart -d .gh-pages/charts
+            done
           done
+          ls .gh-pages/charts
 
       - name: Update Helm Repository Index
         run: |
